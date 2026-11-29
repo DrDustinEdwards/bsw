@@ -51,11 +51,9 @@
 	// namespace_id is this site's own: sites sharing one share counters.
 	"ratelimits": [
 		// The CSP report sink (workers/app.ts), per address.
-		{ "name": "CSP_REPORT_RATE_LIMIT", "namespace_id": "7601", "simple": { "limit": 60, "period": 60 } },
-		// Carrel's site API (app/lib/carrel).
-		{ "name": "CARREL_RATE_LIMIT", "namespace_id": "7602", "simple": { "limit": 120, "period": 60 } }
+		{ "name": "CSP_REPORT_RATE_LIMIT", "namespace_id": "7601", "simple": { "limit": 60, "period": 60 } }
 	],
-	// Per-key rate limits for the operator API (/api/operator, site-runtime ./operator): site-runtime's RateLimiter,
+	// Per-key rate limits for the operator API (/api/operator, site-runtime ./operator) and Carrel's site API: site-runtime's RateLimiter,
 	// exported from workers/app.ts, one SQLite-backed instance per key.
 	"durable_objects": { "bindings": [{ "name": "RATE_LIMITER", "class_name": "RateLimiter" }] },
 	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["RateLimiter"] }],
