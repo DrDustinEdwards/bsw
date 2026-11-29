@@ -9,7 +9,7 @@ export function carrelApi(env: Env, origin: string) {
   return standardSiteApi({
     adapter: createCarrelAdapter(env, origin),
     key: env.CARREL_SITE_KEY,
-    limiter: env.CARREL_RATE_LIMIT,
+    limiter: env.RATE_LIMITER,
     db: env.DB,
     indexNow: { origin: SITE.url, key: INDEXNOW_KEY },
   });
