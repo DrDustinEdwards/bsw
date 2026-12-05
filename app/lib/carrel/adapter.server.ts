@@ -23,7 +23,6 @@ const content: ContentAdapter = {
   get: async () => null,
   saveDraft: refuseWrite,
   publish: refuseWrite,
-  schedule: refuseWrite,
   unpublish: refuseWrite,
   revisions: async () => null,
   revisionSource: async () => null,

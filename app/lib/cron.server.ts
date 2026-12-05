@@ -1,5 +1,5 @@
 // The scheduled jobs by cron (wrangler.jsonc triggers.crons), run by workers/app.ts through site-runtime's runJobs and read by /health's cronCheck.
-// Every minute: site-api's schedules, failed hook reruns and unfinished writes (it also prunes its old rows).
+// Every minute: site-api's maintenance, failed hook reruns and the content trash (it also prunes its old rows). Carrel holds scheduled posts.
 // Nightly total: twelve minutes, inside a scheduled invocation's 15.
 import { backupJob, DAILY_MINUTES, type CronJob } from "@dustinedwards/site-runtime/cron";
 import { pruneNotFoundJob } from "@dustinedwards/site-runtime/not-found";
@@ -8,19 +8,19 @@ import { carrelApi } from "~/lib/carrel/handler.server";
 import { backup } from "~/lib/backup.server";
 import { runPageDates } from "~/lib/page-dates.server";
 
-const SCHEDULES_CRON = "* * * * *";
+const MAINTENANCE_CRON = "* * * * *";
 const NIGHTLY_CRON = "47 3 * * *";
 
 const MINUTE = 60_000;
 
 export function cronJobs(env: Env): Record<string, CronJob[]> {
   return {
-    [SCHEDULES_CRON]: [
+    [MAINTENANCE_CRON]: [
       {
-        name: "site-api-schedules",
+        name: "site-api-maintenance",
         everyMinutes: 1,
         timeoutMs: 50_000,
-        run: () => carrelApi(env, SITE.url).runSchedulesOrThrow(),
+        run: () => carrelApi(env, SITE.url).runMaintenance(),
       },
     ],
     [NIGHTLY_CRON]: [
