@@ -3,24 +3,8 @@
 // file are 404, and a size outside the closed set is 400, never a billed transform.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
-import { registerHooks } from "node:module";
+import { app } from "./register-app.ts";
 
-// The app's extensionless imports, as Vite resolves them.
-const app = new URL("../app/", import.meta.url).href;
-registerHooks({
-  resolve(specifier, context, next) {
-    if (
-      specifier.startsWith(".") &&
-      context.parentURL?.startsWith(app) &&
-      !/\.[cm]?[jt]sx?$/.test(specifier)
-    ) {
-      const target = new URL(`${specifier}.ts`, context.parentURL);
-      if (existsSync(target)) return next(target.href, context);
-    }
-    return next(specifier, context);
-  },
-});
 const { serveMedia } = await import(new URL("lib/media/serve.server.ts", app).href);
 
 const PHOTO = "brand/bsw-logo-web.2a9980c8.webp";
