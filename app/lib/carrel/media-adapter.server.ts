@@ -12,10 +12,10 @@ import { FLAGSHIP, TEAM } from "~/data/content";
 import { mediaUrl, UPLOAD_PREFIX } from "~/lib/media/images";
 import { suggestFor } from "~/lib/media/suggest.server";
 
-/** Each upload the page's code names, by library key, with where it is used. */
 type MediaUse = { type: string; id: string; title: string; detail: string };
 
-export function codeUploadUses(): Map<string, MediaUse[]> {
+/** Each upload the page's code names, by library key, with where it is used. */
+function codeUploadUses(): Map<string, MediaUse[]> {
   const uses = new Map<string, MediaUse[]>();
   const add = (src: string, title: string, detail: string) => {
     const key = src.replace(/^\//, "");

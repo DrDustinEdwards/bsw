@@ -1,6 +1,6 @@
 {
   "baseline": {
-    "measured_at": "f018a98",
+    "measured_at": "b39c941",
     "knip": {
       "devDependencies": 1
     },
@@ -19,13 +19,13 @@
       "app/app.css": 1421
     },
     "tests": {
-      "files": 1,
-      "cases": 1
+      "files": 2,
+      "cases": 2
     },
     "comments": {
-      "lines": 312,
-      "code": 4630,
-      "percentage": 6.31
+      "lines": 314,
+      "code": 4678,
+      "percentage": 6.29
     }
   }
 }
