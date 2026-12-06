@@ -2,9 +2,6 @@
   "name": "bsw",
   "private": true,
   "type": "module",
-  "engines": {
-    "node": "24.22.1"
-  },
   "scripts": {
     "build": "npm run headers && react-router build",
     "headers": "site-runtime-headers --site bsw --out public/_headers --header \"tdm-reservation: 1\" --header \"X-Robots-Tag: noindex\"",
@@ -58,5 +55,8 @@
   },
   "overrides": {
     "fflate": "0.8.3"
+  },
+  "engines": {
+    "node": "24.22.1"
   }
 }
