@@ -51,7 +51,7 @@
     "takumi-js": "2.22.1",
     "typescript": "7.0.2",
     "vite": "8.4.1",
-    "wrangler": "4.171.0"
+    "wrangler": "4.173.1"
   },
   "overrides": {
     "fflate": "0.8.3"
