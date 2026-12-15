@@ -9,7 +9,7 @@
     "typecheck": "devkit-bootstrap --types-only && react-router typegen && tsc -b",
     "test": "node --test \"test/*.test.ts\"",
     "check:migrations": "devkit-migrations drizzle",
-    "deploy": "npm run build && cf deploy --prebuilt --mode production",
+    "deploy": "node -e \"if (!process.env.BSW_D1_DATABASE_ID) throw new Error('set BSW_D1_DATABASE_ID to the D1 database id')\" && npm run build && cf deploy --prebuilt --mode production",
     "preview": "npm run build && vite preview",
     "cf-typegen": "devkit-bootstrap --types-only",
     "db:migrate": "cf d1 migrations apply 00000000-0000-4000-8000-000000000000 --local --dir drizzle",
