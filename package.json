@@ -48,7 +48,7 @@
     "oxfmt": "0.82.0",
     "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",
-    "takumi-js": "2.23.0",
+    "takumi-js": "2.23.2",
     "typescript": "7.0.2",
     "vite": "8.4.2"
   },
