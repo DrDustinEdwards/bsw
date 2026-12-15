@@ -15,7 +15,7 @@ Standalone, Cloudflare-native marketing site for BioScience Writers, a scientifi
 ## Develop
 
 ```sh
-npm install        # also copies wrangler.jsonc.example to wrangler.jsonc (gitignored: it holds the D1 id)
+npm install        # also writes the Worker types from cloudflare.config.ts
 npm run db:migrate # the local D1
 npm run dev        # react-router dev on http://localhost:5173
 ```
@@ -25,10 +25,10 @@ Copy `.dev.vars.example` to `.dev.vars` for a local Carrel key.
 ## Build and deploy
 
 ```sh
-npm run typecheck  # wrangler types + react-router typegen + tsc
+npm run typecheck  # cf types + react-router typegen + tsc
 npm test           # the /media route
 npm run build      # production build
-npm run deploy     # build + wrangler deploy (production Worker); run npm run db:migrate:prod first
+npm run deploy     # build + cf deploy (production Worker); CI applies the migrations first
 ```
 
 Live at https://bsw.dustin-edwards.workers.dev
