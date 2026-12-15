@@ -80,6 +80,7 @@ jobs:
         echo "home page answered $code";
         if [ "$code" = 200 ]; then exit 0; elif [ "$code" = 000 ]; then exit 3; else exit 1; fi
       pre-deploy: >-
+        test -n '${{ vars.D1_DATABASE_ID }}' &&
         npx devkit-migrations drizzle --apply bsw --cf &&
         BSW_D1_DATABASE_ID='${{ vars.D1_DATABASE_ID }}' npm run build
       # bsw is a mock site, so it deploys at once: no gradual rollout (Dustin, 2026-11-21).
