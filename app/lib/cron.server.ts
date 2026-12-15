@@ -1,4 +1,4 @@
-// The scheduled jobs by cron (wrangler.jsonc triggers.crons), run by workers/app.ts through site-runtime's runJobs and read by /health's cronCheck.
+// The scheduled jobs by cron (cloudflare.config.ts triggers), run by workers/app.ts through site-runtime's runJobs and read by /health's cronCheck.
 // Every minute: site-api's maintenance, failed hook reruns and the content trash (it also prunes its old rows). Carrel holds scheduled posts.
 // Nightly total: twelve minutes, inside a scheduled invocation's 15.
 import {

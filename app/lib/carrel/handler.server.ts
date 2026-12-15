@@ -2,6 +2,7 @@
 // Carrel writes only the media library, so the standard hooks have no publish to act on yet.
 import { standardSiteApi } from "@dustinedwards/site-api";
 import { INDEXNOW_KEY, SITE } from "~/config/site";
+import { rateLimiterOf } from "~/lib/bindings.server";
 import { createCarrelAdapter } from "./adapter.server";
 
 export function carrelApi(env: Env, origin: string) {
@@ -9,7 +10,7 @@ export function carrelApi(env: Env, origin: string) {
   return standardSiteApi({
     adapter: createCarrelAdapter(env, origin),
     key: env.CARREL_SITE_KEY,
-    limiter: env.RATE_LIMITER,
+    limiter: rateLimiterOf(env),
     db: env.DB,
     indexNow: { origin: SITE.url, key: INDEXNOW_KEY },
   });

@@ -22,7 +22,7 @@ import { setPageRenderer } from "@drdustinedwards/site-helpers/lastmod";
 import { serveMedia } from "../app/lib/media/serve.server";
 import { withSecurityHeaders } from "./security-headers";
 
-// site-runtime's limiter class, bound as RATE_LIMITER (wrangler.jsonc); the operator API counts through it.
+// site-runtime's limiter class, bound as RATE_LIMITER (cloudflare.config.ts); the operator API counts through it.
 export { RateLimiter } from "@dustinedwards/site-runtime/rate-limit/durable-object";
 
 /**

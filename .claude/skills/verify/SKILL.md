@@ -18,8 +18,8 @@ npm ci
 npm run db:migrate
 ```
 
-`npm ci` runs `devkit-bootstrap`, which copies `wrangler.jsonc.example` to the
-gitignored `wrangler.jsonc`. `db:migrate` applies `drizzle/` to the local D1 under
+`npm ci` runs `devkit-bootstrap`, which writes the Worker's types from `cloudflare.config.ts`.
+`db:migrate` applies `drizzle/` to the local D1 under
 `.wrangler/state`. The site has no seed data. `.dev.vars` (`cp .dev.vars.example
 .dev.vars`) is only for Carrel's site API; a page flow does not need it.
 
