@@ -45,9 +45,9 @@
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "cf": "1.2.0",
-    "oxfmt": "0.82.0",
-    "oxlint": "1.97.0",
-    "oxlint-tsgolint": "7.0.2009",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "oxlint-tsgolint": "7.1.2000",
     "takumi-js": "2.23.2",
     "typescript": "7.1.2",
     "vite": "8.4.4"
