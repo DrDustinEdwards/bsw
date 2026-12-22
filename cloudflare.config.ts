@@ -12,8 +12,8 @@ export default defineConfig({
   worker: {
     name: "bsw",
     // No newer than the workerd that @cloudflare/vite-plugin bundles supports, or `npm run dev` refuses to start.
-    compatibilityDate: "2026-10-19",
-    compatibilityFlags: ["nodejs_compat", "enable_request_signal"],
+    compatibilityDate: "2026-12-22",
+    compatibilityFlags: ["nodejs_compat"],
     entrypoint: "./workers/app.ts",
     // bsw is a mockup served only on its workers.dev address (https://bsw.dustin-edwards.workers.dev), with no custom
     // domain, so both stay on as they are today.
