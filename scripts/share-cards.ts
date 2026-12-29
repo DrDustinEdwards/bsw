@@ -16,7 +16,7 @@ const draw: ShareCardDraw = (html, { width, height, fonts }) =>
 const font = (weight: 400 | 600) => ({
   name: "Open Sans",
   data: readFileSync(
-    require.resolve(`@fontsource/open-sans/files/open-sans-latin-${weight}-normal.woff`),
+    require.resolve(`@fontsource/open-sans/files/open-sans-latin-${weight}-normal.woff2`),
   ),
   weight,
   style: "normal",
